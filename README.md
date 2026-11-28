@@ -3,3 +3,11 @@
 #### Description
 
 The Address Book App is a Spring Boot REST API application designed to manage address book data through HTTP requests. It follows a layered architecture using Controllers, DTOs, Models, Services, and database integration, with validation and exception handling for reliable data management.
+
+#### Use Case 1: Introducing DTO and Model to AddressBook App
+
+Introduced DTO and Model classes to separate request/response data from application data, establishing the initial structure for handling REST API requests and responses.
+
+#### Use Case 2: Introducing Services Layer in AddressBook App
+
+Introduced the Service Layer to manage business logic and Model operations, using @Autowired for dependency injection between the Controller and Service layers.

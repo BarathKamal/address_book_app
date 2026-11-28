@@ -1,76 +1,75 @@
 package com.bridgelabz.address_book_app.controller;
 
+import com.bridgelabz.address_book_app.dto.AddressBookDTO;
+import com.bridgelabz.address_book_app.model.AddressBookModel;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Map;
+import java.util.List;
 
-// uc2: Create a REST Controller to demonstrate various HTTP methods
 @RestController
 @RequestMapping("/api/addressbook")
+// sec2 - uc1: Introducing DTO and Model to AddressBook App
 public class AddressBookController {
 
     // Returns all address book records
     @GetMapping
-    public ResponseEntity<Map<String, String>> getAllAddressBooks() {
-        return ResponseEntity.ok(
-                Map.of("message", "GET request successful")
+    public ResponseEntity<List<AddressBookModel>> getAllAddressBooks() {
+        List<AddressBookModel> addressBooks = List.of(
+                new AddressBookModel(1, "Dhoni")
         );
+
+        return ResponseEntity.ok(addressBooks);
     }
 
     // Returns an address book record by ID
     @GetMapping("/{id}")
-    public ResponseEntity<Map<String, Object>> getAddressBookById(
+    public ResponseEntity<AddressBookModel> getAddressBookById(
             @PathVariable int id) {
 
-        return ResponseEntity.ok(
-                Map.of(
-                        "message", "GET by ID request successful",
-                        "id", id
-                )
-        );
+        AddressBookModel model = new AddressBookModel(id, "Barath");
+
+        return ResponseEntity.ok(model);
     }
 
-    // Accepts a POST request with JSON data
+    // Creates an address book record using DTO
     @PostMapping
-    public ResponseEntity<Map<String, Object>> createAddressBook(
-            @RequestBody Map<String, Object> request) {
+    public ResponseEntity<AddressBookModel> createAddressBook(
+            @RequestBody AddressBookDTO addressBookDTO) {
 
-        return ResponseEntity.status(HttpStatus.CREATED).body(
-                Map.of(
-                        "message", "POST request successful",
-                        "data", request
-                )
+        AddressBookModel model = new AddressBookModel(
+                1,
+                addressBookDTO.getName()
         );
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(model);
     }
 
-    // Accepts a PUT request to update a record by ID
+    // Updates an address book record using DTO
     @PutMapping("/{id}")
-    public ResponseEntity<Map<String, Object>> updateAddressBook(
+    public ResponseEntity<AddressBookModel> updateAddressBook(
             @PathVariable int id,
-            @RequestBody Map<String, Object> request) {
+            @RequestBody AddressBookDTO addressBookDTO) {
 
-        return ResponseEntity.ok(
-                Map.of(
-                        "message", "PUT request successful",
-                        "id", id,
-                        "updatedData", request
-                )
+        AddressBookModel model = new AddressBookModel(
+                id,
+                addressBookDTO.getName()
         );
+
+        return ResponseEntity.ok(model);
     }
 
-    // Accepts a DELETE request by ID
+    // Deletes an address book record by ID
     @DeleteMapping("/{id}")
-    public ResponseEntity<Map<String, Object>> deleteAddressBook(
+    public ResponseEntity<String> deleteAddressBook(
             @PathVariable int id) {
 
         return ResponseEntity.ok(
-                Map.of(
-                        "message", "DELETE request successful",
-                        "id", id
-                )
+                "Address Book record deleted successfully: " + id
         );
     }
 }
+
 

@@ -13,7 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/addressbook")
-// uc2: Introducing Services Layer in AddressBook App
+// sec2 uc2: Introducing Services Layer in AddressBook App
 public class AddressBookController {
 
     @Autowired

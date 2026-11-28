@@ -5,37 +5,67 @@ import com.bridgelabz.address_book_app.model.AddressBookModel;
 
 import org.springframework.stereotype.Service;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
-// sec2 - uc2: Introducing Services Layer in AddressBook App
+// sec2 uc3: Ability for the Services Layer to store the AddressBook Data
 public class AddressBookService {
+
+    private final List<AddressBookModel> addressBookList = new ArrayList<>();
+    private int nextId = 1;
 
     // Returns all address book records
     public List<AddressBookModel> getAllAddressBooks() {
-        return List.of(
-                new AddressBookModel(1, "Dhoni")
-        );
+        return addressBookList;
     }
 
     // Returns an address book record by ID
     public AddressBookModel getAddressBookById(int id) {
-        return new AddressBookModel(id, "Dhoni");
+        return addressBookList.stream()
+                .filter(addressBook -> addressBook.getId() == id)
+                .findFirst()
+                .orElse(null);
     }
 
-    // Creates an address book Model from DTO
+    // Creates and stores a new address book record
     public AddressBookModel createAddressBook(AddressBookDTO dto) {
-        return new AddressBookModel(1, dto.getName());
+        AddressBookModel model = new AddressBookModel(
+                nextId++,
+                dto.getName()
+        );
+
+        addressBookList.add(model);
+        return model;
     }
 
-    // Updates an address book Model using DTO
+    // Updates an existing address book record
     public AddressBookModel updateAddressBook(int id, AddressBookDTO dto) {
-        return new AddressBookModel(id, dto.getName());
+        Optional<AddressBookModel> optionalAddressBook =
+                addressBookList.stream()
+                        .filter(addressBook -> addressBook.getId() == id)
+                        .findFirst();
+
+        if (optionalAddressBook.isPresent()) {
+            AddressBookModel model = optionalAddressBook.get();
+            model.setName(dto.getName());
+            return model;
+        }
+
+        return null;
     }
 
-    // Handles deletion of an address book record
+    // Deletes an address book record by ID
     public String deleteAddressBook(int id) {
-        return "Address Book record deleted successfully: " + id;
+        boolean isDeleted = addressBookList.removeIf(
+                addressBook -> addressBook.getId() == id
+        );
+
+        return isDeleted
+                ? "Address Book record deleted successfully"
+                : "Address Book record not found";
     }
 }
+
 

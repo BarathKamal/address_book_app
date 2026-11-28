@@ -2,7 +2,9 @@ package com.bridgelabz.address_book_app.controller;
 
 import com.bridgelabz.address_book_app.dto.AddressBookDTO;
 import com.bridgelabz.address_book_app.model.AddressBookModel;
+import com.bridgelabz.address_book_app.service.AddressBookService;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -11,17 +13,18 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/addressbook")
-// sec2 - uc1: Introducing DTO and Model to AddressBook App
+// uc2: Introducing Services Layer in AddressBook App
 public class AddressBookController {
+
+    @Autowired
+    private AddressBookService addressBookService;
 
     // Returns all address book records
     @GetMapping
     public ResponseEntity<List<AddressBookModel>> getAllAddressBooks() {
-        List<AddressBookModel> addressBooks = List.of(
-                new AddressBookModel(1, "Dhoni")
+        return ResponseEntity.ok(
+                addressBookService.getAllAddressBooks()
         );
-
-        return ResponseEntity.ok(addressBooks);
     }
 
     // Returns an address book record by ID
@@ -29,36 +32,29 @@ public class AddressBookController {
     public ResponseEntity<AddressBookModel> getAddressBookById(
             @PathVariable int id) {
 
-        AddressBookModel model = new AddressBookModel(id, "Barath");
-
-        return ResponseEntity.ok(model);
+        return ResponseEntity.ok(
+                addressBookService.getAddressBookById(id)
+        );
     }
 
-    // Creates an address book record using DTO
+    // Creates an address book record
     @PostMapping
     public ResponseEntity<AddressBookModel> createAddressBook(
-            @RequestBody AddressBookDTO addressBookDTO) {
+            @RequestBody AddressBookDTO dto) {
 
-        AddressBookModel model = new AddressBookModel(
-                1,
-                addressBookDTO.getName()
-        );
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(model);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(addressBookService.createAddressBook(dto));
     }
 
-    // Updates an address book record using DTO
+    // Updates an address book record by ID
     @PutMapping("/{id}")
     public ResponseEntity<AddressBookModel> updateAddressBook(
             @PathVariable int id,
-            @RequestBody AddressBookDTO addressBookDTO) {
+            @RequestBody AddressBookDTO dto) {
 
-        AddressBookModel model = new AddressBookModel(
-                id,
-                addressBookDTO.getName()
+        return ResponseEntity.ok(
+                addressBookService.updateAddressBook(id, dto)
         );
-
-        return ResponseEntity.ok(model);
     }
 
     // Deletes an address book record by ID
@@ -67,9 +63,10 @@ public class AddressBookController {
             @PathVariable int id) {
 
         return ResponseEntity.ok(
-                "Address Book record deleted successfully: " + id
+                addressBookService.deleteAddressBook(id)
         );
     }
 }
+
 
 

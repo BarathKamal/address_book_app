@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Map;
 
 // uc2: Create a REST Controller to demonstrate various HTTP methods
+/**
+ * Exposes sample address book operations as REST endpoints. */
 @RestController
 @RequestMapping("/api/addressbook")
 public class AddressBookController {

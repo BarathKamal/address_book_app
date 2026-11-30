@@ -11,3 +11,7 @@ Introduced DTO and Model classes to separate request/response data from applicat
 #### Use Case 2: Introducing Services Layer in AddressBook App
 
 Introduced the Service Layer to manage business logic and Model operations, using @Autowired for dependency injection between the Controller and Service layers.
+
+#### Section 3 - Use Case 1: Use Lombok to Generate DTO Getters and Setters
+
+Added the Lombok library and applied `@Getter` and `@Setter` to `AddressBookDTO` so Lombok generates its accessor methods during compilation.

@@ -1,6 +1,7 @@
 package com.bridgelabz.address_book_app.service;
 
 import com.bridgelabz.address_book_app.dto.AddressBookDTO;
+import com.bridgelabz.address_book_app.exception.AddressBookException;
 import com.bridgelabz.address_book_app.model.AddressBookModel;
 
 import lombok.extern.slf4j.Slf4j;
@@ -8,7 +9,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @Slf4j
@@ -30,9 +30,8 @@ public class AddressBookService {
         AddressBookModel addressBook = addressBookList.stream()
                 .filter(record -> record.getId() == id)
                 .findFirst()
-                .orElse(null);
-        log.info("Address book lookup for id {}: {}", id,
-                addressBook == null ? "not found" : "found");
+                .orElseThrow(() -> addressBookNotFound(id));
+        log.info("Retrieved address book record with id {}", id);
         return addressBook;
     }
 
@@ -50,20 +49,14 @@ public class AddressBookService {
 
     // Updates an existing address book record
     public AddressBookModel updateAddressBook(int id, AddressBookDTO dto) {
-        Optional<AddressBookModel> optionalAddressBook =
-                addressBookList.stream()
-                        .filter(addressBook -> addressBook.getId() == id)
-                        .findFirst();
+        AddressBookModel model = addressBookList.stream()
+                .filter(addressBook -> addressBook.getId() == id)
+                .findFirst()
+                .orElseThrow(() -> addressBookNotFound(id));
 
-        if (optionalAddressBook.isPresent()) {
-            AddressBookModel model = optionalAddressBook.get();
-            model.setName(dto.getName());
-            log.info("Updated address book record with id {}", id);
-            return model;
-        }
-
-        log.warn("Cannot update address book record; id {} was not found", id);
-        return null;
+        model.setName(dto.getName());
+        log.info("Updated address book record with id {}", id);
+        return model;
     }
 
     // Deletes an address book record by ID
@@ -72,15 +65,17 @@ public class AddressBookService {
                 addressBook -> addressBook.getId() == id
         );
 
-        if (isDeleted) {
-            log.info("Deleted address book record with id {}", id);
-        } else {
-            log.warn("Cannot delete address book record; id {} was not found", id);
+        if (!isDeleted) {
+            throw addressBookNotFound(id);
         }
 
-        return isDeleted
-                ? "Address Book record deleted successfully"
-                : "Address Book record not found";
+        log.info("Deleted address book record with id {}", id);
+        return "Address Book record deleted successfully";
+    }
+
+    private AddressBookException addressBookNotFound(int id) {
+        log.warn("Address book record with id {} was not found", id);
+        return new AddressBookException("Address Book record with id " + id + " was not found");
     }
 }
 

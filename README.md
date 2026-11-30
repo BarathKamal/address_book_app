@@ -23,3 +23,7 @@ Applied Lombok's `@Slf4j` to `AddressBookService` and added operation logs for a
 #### Section 3 - Use Case 3: Configure Logging by Application Profile
 
 Added development, staging, and production profiles with profile-specific log levels, console and file patterns, and separate log files. Development is the default active profile.
+
+#### Section 4 - Use Case 1: Validate the Name Field
+
+Added required-field and name-format validation to `AddressBookDTO`, applying it to both create and update REST requests.

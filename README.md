@@ -19,3 +19,7 @@ Added the Lombok library and applied `@Getter` and `@Setter` to `AddressBookDTO`
 #### Section 3 - Use Case 2: Use Lombok for Logging
 
 Applied Lombok's `@Slf4j` to `AddressBookService` and added operation logs for address book retrieval, creation, updates, and deletion. Added ignore rules for generated `log/` and `logs/` directories and `.log` files.
+
+#### Section 3 - Use Case 3: Configure Logging by Application Profile
+
+Added development, staging, and production profiles with profile-specific log levels, console and file patterns, and separate log files. Development is the default active profile.

@@ -31,3 +31,7 @@ Added required-field and name-format validation to `AddressBookDTO`, applying it
 #### Section 4 - Use Case 2: Return Friendly Validation Errors
 
 Added a global `@ControllerAdvice` handler that returns HTTP 400 with a clear validation message and field-specific errors when request validation fails.
+
+#### Section 4 - Use Case 3: Return a Friendly Error for a Missing Address Book ID
+
+Added `AddressBookException` and global handling that returns HTTP 404 when an address book ID is not found during retrieval, update, or deletion.

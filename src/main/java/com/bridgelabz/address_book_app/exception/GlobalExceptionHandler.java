@@ -9,9 +9,12 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * Converts request validation failures into structured HTTP responses. */
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
+    // Returns field-specific validation messages with HTTP 400.
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidationErrors(
             MethodArgumentNotValidException exception) {

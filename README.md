@@ -1,37 +1,156 @@
-## Address Book App
+# Address Book App
 
-#### Description
+## Project description
 
-The Address Book App is a Spring Boot REST API application designed to manage address book data through HTTP requests. It follows a layered architecture using Controllers, DTOs, Models, Services, and database integration, with validation and exception handling for reliable data management.
+This repository contains a Spring Boot address book REST API developed in incremental use cases. The API supports creating, listing, retrieving, updating, and deleting address book records, with request validation and friendly error responses.
 
-#### Use Case 1: Introducing DTO and Model to AddressBook App
+The application code is developed on `develop` and the `feature/*` branches. The current implementation stores records in memory, so data is cleared when the application stops. Although MySQL connection properties and the MySQL driver are present in the application branch, no repository is currently used to persist records.
 
-Introduced DTO and Model classes to separate request/response data from application data, establishing the initial structure for handling REST API requests and responses.
+## Branch roles in this repository
 
-#### Use Case 2: Introducing Services Layer in AddressBook App
+These descriptions reflect the current branch contents and history:
 
-Introduced the Service Layer to manage business logic and Model operations, using @Autowired for dependency injection between the Controller and Service layers.
+- **`main`** contains the project README and branch documentation.
+- **`develop`** contains the latest integrated application implementation, including the Section 4 missing-ID handling use case.
+- **`feature/section_*/uc*`** branches contain incremental implementation stages, named for the section and use case being added. Later feature branches build on earlier application changes.
 
-#### Section 3 - Use Case 1: Use Lombok to Generate DTO Getters and Setters
+To run the application, check out `develop` (or a feature branch containing the application code) after cloning.
 
-Added the Lombok library and applied `@Getter` and `@Setter` to `AddressBookDTO` so Lombok generates its accessor methods during compilation.
+## Tech stack
 
-#### Section 3 - Use Case 2: Use Lombok for Logging
+| Component | Version or detail |
+|---|---|
+| Java | 21 |
+| Spring Boot | 4.1.2 |
+| Maven Wrapper | Maven 3.10.1 |
+| REST API | Spring Web |
+| Validation | Spring Boot Validation / Jakarta Bean Validation |
+| Logging | SLF4J and Logback, with Lombok `@Slf4j` |
+| Other dependencies | Lombok, MySQL Connector/J |
 
-Applied Lombok's `@Slf4j` to `AddressBookService` and added operation logs for address book retrieval, creation, updates, and deletion. Added ignore rules for generated `log/` and `logs/` directories and `.log` files.
+## Requirements
 
-#### Section 3 - Use Case 3: Configure Logging by Application Profile
+- Git
+- Java 21 or later
 
-Added development, staging, and production profiles with profile-specific log levels, console and file patterns, and separate log files. Development is the default active profile.
+The Maven Wrapper is included on application branches, so a separate Maven installation is not required.
 
-#### Section 4 - Use Case 1: Validate the Name Field
+## Clone and run
 
-Added required-field and name-format validation to `AddressBookDTO`, applying it to both create and update REST requests.
+```bash
+git clone <repository-url>
+cd address_book_app
+git switch develop
+```
 
-#### Section 4 - Use Case 2: Return Friendly Validation Errors
+Run the application:
 
-Added a global `@ControllerAdvice` handler that returns HTTP 400 with a clear validation message and field-specific errors when request validation fails.
+**Windows PowerShell**
 
-#### Section 4 - Use Case 3: Return a Friendly Error for a Missing Address Book ID
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
-Added `AddressBookException` and global handling that returns HTTP 404 when an address book ID is not found during retrieval, update, or deletion.
+**macOS or Linux**
+
+```bash
+./mvnw spring-boot:run
+```
+
+The server listens at `http://localhost:8085`.
+
+Build the application with `./mvnw clean package` (Windows: `.\mvnw.cmd clean package`).
+
+## REST API
+
+Base URL: `http://localhost:8085/api/addressbook`
+
+| Method | Path | Description | Success status |
+|---|---|---|---|
+| `GET` | `/api/addressbook` | List all records | `200 OK` |
+| `GET` | `/api/addressbook/{id}` | Get a record by ID | `200 OK` |
+| `POST` | `/api/addressbook` | Create a record | `201 Created` |
+| `PUT` | `/api/addressbook/{id}` | Update a record | `200 OK` |
+| `DELETE` | `/api/addressbook/{id}` | Delete a record | `200 OK` |
+
+Create and update requests accept a JSON body like:
+
+```json
+{
+  "name": "Ada Lovelace"
+}
+```
+
+Names must be non-blank and contain letters; spaces, apostrophes, and hyphens are allowed.
+
+### Request examples
+
+```bash
+curl -X POST http://localhost:8085/api/addressbook \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Ada Lovelace"}'
+
+curl http://localhost:8085/api/addressbook
+curl http://localhost:8085/api/addressbook/1
+
+curl -X PUT http://localhost:8085/api/addressbook/1 \
+  -H "Content-Type: application/json" \
+  -d '{"name":"Ada Byron"}'
+
+curl -X DELETE http://localhost:8085/api/addressbook/1
+```
+
+### Error responses
+
+A missing ID returns `404 Not Found`:
+
+```json
+{
+  "message": "Address Book record with id 99 was not found"
+}
+```
+
+Invalid input returns `400 Bad Request`:
+
+```json
+{
+  "message": "Request validation failed",
+  "errors": {
+    "name": "Name is required"
+  }
+}
+```
+
+## Configuration and profiles
+
+Application branches configure `dev` as the default profile. Profile files configure logging for `dev`, `staging`, and `prod`. The MySQL settings are not used by the current in-memory service; database setup is not required to run the API.
+
+## Project structure
+
+```text
+src/
+├── main/
+│   ├── java/com/bridgelabz/address_book_app/
+│   │   ├── controller/   # REST endpoints
+│   │   ├── dto/           # Request data and validation
+│   │   ├── exception/     # Application errors and HTTP error responses
+│   │   ├── model/         # Address book record
+│   │   └── service/       # Address book operations and in-memory storage
+│   └── resources/         # Application and profile configuration
+└── test/                  # JUnit tests
+```
+
+## Development history
+
+- **Section 1:** Created the Spring Boot project and REST controller.
+- **Section 2:** Added DTO and Model classes, introduced the Service layer, and stored records in the service.
+- **Section 3:** Added Lombok-generated DTO accessors and service logging, then configured logging by application profile.
+- **Section 4:** Added name validation, friendly validation errors, and friendly errors for missing address book IDs.
+
+## Tests
+
+From an application branch, run `./mvnw test` (Windows: `.\mvnw.cmd test`).
+
+## License
+
+No license has been specified.

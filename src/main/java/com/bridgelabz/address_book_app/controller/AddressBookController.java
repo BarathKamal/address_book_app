@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Routes address book requests to the service layer. */
 @RestController
 @RequestMapping("/api/addressbook")
 // uc2: Introducing Services Layer in AddressBook App

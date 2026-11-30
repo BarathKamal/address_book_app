@@ -1,13 +1,17 @@
 package com.bridgelabz.address_book_app.dto;
 
 // sec2 - uc1: Introducing DTO and Model to AddressBook App
+/**
+ * Carries address book input data from API requests. */
 public class AddressBookDTO {
 
     private String name;
 
+    // Creates an empty request DTO.
     public AddressBookDTO() {
     }
 
+    // Creates a request DTO with the supplied name.
     public AddressBookDTO(String name) {
         this.name = name;
     }

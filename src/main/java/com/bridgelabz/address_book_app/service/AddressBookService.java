@@ -7,8 +7,10 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Service
 // sec2 - uc2: Introducing Services Layer in AddressBook App
+/**
+ * Provides the address book operations used by the REST controller. */
+@Service
 public class AddressBookService {
 
     // Returns all address book records

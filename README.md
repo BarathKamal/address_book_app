@@ -15,3 +15,7 @@ Introduced the Service Layer to manage business logic and Model operations, usin
 #### Section 3 - Use Case 1: Use Lombok to Generate DTO Getters and Setters
 
 Added the Lombok library and applied `@Getter` and `@Setter` to `AddressBookDTO` so Lombok generates its accessor methods during compilation.
+
+#### Section 3 - Use Case 2: Use Lombok for Logging
+
+Applied Lombok's `@Slf4j` to `AddressBookService` and added operation logs for address book retrieval, creation, updates, and deletion. Added ignore rules for generated `log/` and `logs/` directories and `.log` files.

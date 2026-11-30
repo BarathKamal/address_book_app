@@ -9,6 +9,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * Maps address book HTTP requests to address book response models. */
 @RestController
 @RequestMapping("/api/addressbook")
 // sec2 - uc1: Introducing DTO and Model to AddressBook App

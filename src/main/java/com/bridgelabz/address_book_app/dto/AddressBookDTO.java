@@ -1,5 +1,7 @@
 package com.bridgelabz.address_book_app.dto;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -9,6 +11,11 @@ import lombok.Setter;
 @Setter
 public class AddressBookDTO {
 
+    @NotBlank(message = "Name is required")
+    @Pattern(
+            regexp = "^[\\p{L}]+(?:[ '-][\\p{L}]+)*$",
+            message = "Name must contain letters and may include spaces, apostrophes, or hyphens"
+    )
     private String name;
 
     public AddressBookDTO() {

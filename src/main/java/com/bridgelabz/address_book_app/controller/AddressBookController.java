@@ -4,6 +4,7 @@ import com.bridgelabz.address_book_app.dto.AddressBookDTO;
 import com.bridgelabz.address_book_app.model.AddressBookModel;
 import com.bridgelabz.address_book_app.service.AddressBookService;
 
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -40,7 +41,7 @@ public class AddressBookController {
     // Creates an address book record
     @PostMapping
     public ResponseEntity<AddressBookModel> createAddressBook(
-            @RequestBody AddressBookDTO dto) {
+            @Valid @RequestBody AddressBookDTO dto) {
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(addressBookService.createAddressBook(dto));
@@ -50,7 +51,7 @@ public class AddressBookController {
     @PutMapping("/{id}")
     public ResponseEntity<AddressBookModel> updateAddressBook(
             @PathVariable int id,
-            @RequestBody AddressBookDTO dto) {
+            @Valid @RequestBody AddressBookDTO dto) {
 
         return ResponseEntity.ok(
                 addressBookService.updateAddressBook(id, dto)

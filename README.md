@@ -27,3 +27,7 @@ Added development, staging, and production profiles with profile-specific log le
 #### Section 4 - Use Case 1: Validate the Name Field
 
 Added required-field and name-format validation to `AddressBookDTO`, applying it to both create and update REST requests.
+
+#### Section 4 - Use Case 2: Return Friendly Validation Errors
+
+Added a global `@ControllerAdvice` handler that returns HTTP 400 with a clear validation message and field-specific errors when request validation fails.

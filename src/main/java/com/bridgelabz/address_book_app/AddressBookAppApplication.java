@@ -5,9 +5,12 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 // uc1: Create Address Book Spring Project
 
+/**
+ * Boots the Address Book Spring Boot application. */
 @SpringBootApplication
 public class AddressBookAppApplication {
 
+    // Starts the embedded server and application context.
     public static void main(String[] args) {
         SpringApplication.run(AddressBookAppApplication.class, args);
     }

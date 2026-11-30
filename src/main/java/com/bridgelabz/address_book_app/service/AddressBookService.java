@@ -9,8 +9,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-@Service
 // sec2 uc3: Ability for the Services Layer to store the AddressBook Data
+/**
+ * Stores address book records in memory and provides CRUD operations. */
+@Service
 public class AddressBookService {
 
     private final List<AddressBookModel> addressBookList = new ArrayList<>();

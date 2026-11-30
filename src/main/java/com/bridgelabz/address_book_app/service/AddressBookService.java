@@ -10,10 +10,12 @@ import org.springframework.stereotype.Service;
 import java.util.ArrayList;
 import java.util.List;
 
-@Service
-@Slf4j
 // sec2 uc3: Ability for the Services Layer to store the AddressBook Data
 // sec3 uc2: Use Lombok for logging
+/**
+ * Stores address book records in memory and reports missing IDs. */
+@Service
+@Slf4j
 public class AddressBookService {
 
     private final List<AddressBookModel> addressBookList = new ArrayList<>();
@@ -73,6 +75,7 @@ public class AddressBookService {
         return "Address Book record deleted successfully";
     }
 
+    // Creates the missing-record exception for the requested ID.
     private AddressBookException addressBookNotFound(int id) {
         log.warn("Address book record with id {} was not found", id);
         return new AddressBookException("Address Book record with id " + id + " was not found");

@@ -10,9 +10,12 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
+/**
+ * Converts application exceptions into structured HTTP responses. */
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
+    // Returns a missing-record message with HTTP 404.
     @ExceptionHandler(AddressBookException.class)
     public ResponseEntity<Map<String, String>> handleAddressBookNotFound(
             AddressBookException exception) {
@@ -22,6 +25,7 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
     }
 
+    // Returns field-specific validation messages with HTTP 400.
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> handleValidationErrors(
             MethodArgumentNotValidException exception) {

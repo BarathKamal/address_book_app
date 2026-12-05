@@ -9,6 +9,7 @@ import com.bridgelabz.address_book_app.dto.AddressBookDTO;
 import com.bridgelabz.address_book_app.exception.AddressBookException;
 import com.bridgelabz.address_book_app.exception.GlobalExceptionHandler;
 import com.bridgelabz.address_book_app.model.AddressBookModel;
+import com.bridgelabz.address_book_app.repository.AddressBookRepository;
 import com.bridgelabz.address_book_app.service.AddressBookService;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validator;
@@ -25,11 +26,15 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 /**
  * Tests the integrated API, validation, logging, and missing-ID behavior. */
@@ -78,7 +83,21 @@ class AddressBookAppApplicationTests {
     // Verifies records can be created, listed, retrieved, updated, and deleted.
     @Test
     void serviceSupportsCrudOperations() {
-        AddressBookService service = new AddressBookService();
+        AddressBookRepository repository = mock(AddressBookRepository.class);
+        AddressBookModel storedRecord = new AddressBookModel();
+        when(repository.save(any(AddressBookModel.class))).thenAnswer(invocation -> {
+            AddressBookModel record = invocation.getArgument(0);
+            if (record.getId() == 0) {
+                record.setId(1);
+            }
+            storedRecord.setId(record.getId());
+            storedRecord.setName(record.getName());
+            return storedRecord;
+        });
+        when(repository.findAll()).thenReturn(List.of(storedRecord), List.of());
+        when(repository.findById(1)).thenReturn(
+                Optional.of(storedRecord), Optional.of(storedRecord), Optional.of(storedRecord));
+        AddressBookService service = new AddressBookService(repository);
         AddressBookModel created = service.createAddressBook(new AddressBookDTO("Ada Lovelace"));
 
         List<AddressBookModel> records = service.getAllAddressBooks();
@@ -94,22 +113,25 @@ class AddressBookAppApplicationTests {
     // Verifies lookup of an unknown ID throws the custom exception.
     @Test
     void missingLookupThrowsAddressBookException() {
+        AddressBookService service = serviceWithEmptyRepository();
         assertThrows(AddressBookException.class,
-                () -> new AddressBookService().getAddressBookById(77));
+                () -> service.getAddressBookById(77));
     }
 
     // Verifies update of an unknown ID throws the custom exception.
     @Test
     void missingUpdateThrowsAddressBookException() {
+        AddressBookService service = serviceWithEmptyRepository();
         assertThrows(AddressBookException.class,
-                () -> new AddressBookService().updateAddressBook(77, new AddressBookDTO("Ada")));
+                () -> service.updateAddressBook(77, new AddressBookDTO("Ada")));
     }
 
     // Verifies deletion of an unknown ID throws the custom exception.
     @Test
     void missingDeleteThrowsAddressBookException() {
+        AddressBookService service = serviceWithEmptyRepository();
         assertThrows(AddressBookException.class,
-                () -> new AddressBookService().deleteAddressBook(77));
+                () -> service.deleteAddressBook(77));
     }
 
     // Verifies the global missing-record handler responds with HTTP 404.
@@ -155,7 +177,14 @@ class AddressBookAppApplicationTests {
         logger.addAppender(appender);
 
         try {
-            new AddressBookService().createAddressBook(new AddressBookDTO("Ada Lovelace"));
+            AddressBookRepository repository = mock(AddressBookRepository.class);
+            when(repository.save(any(AddressBookModel.class))).thenAnswer(invocation -> {
+                AddressBookModel record = invocation.getArgument(0);
+                record.setId(1);
+                return record;
+            });
+            new AddressBookService(repository).createAddressBook(
+                    new AddressBookDTO("Ada Lovelace"));
 
             assertTrue(appender.list.stream()
                     .anyMatch(event -> event.getFormattedMessage()
@@ -165,6 +194,13 @@ class AddressBookAppApplicationTests {
             appender.stop();
             logger.setLevel(originalLevel);
         }
+    }
+
+    // Creates a service whose repository does not contain the requested record.
+    private AddressBookService serviceWithEmptyRepository() {
+        AddressBookRepository repository = mock(AddressBookRepository.class);
+        when(repository.findById(77)).thenReturn(Optional.empty());
+        return new AddressBookService(repository);
     }
 
     // Builds a validation exception for the create endpoint.

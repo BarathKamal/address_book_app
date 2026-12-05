@@ -8,12 +8,14 @@ import java.util.Map;
 
 // uc2: Create a REST Controller to demonstrate various HTTP methods
 /**
- * Exposes sample address book operations as REST endpoints. */
+ * Exposes sample address book operations as REST endpoints.
+ * Maps HTTP requests to address book response payloads.
+ */
 @RestController
 @RequestMapping("/api/addressbook")
 public class AddressBookController {
 
-    // Returns all address book records
+    // Returns all address book records.
     @GetMapping
     public ResponseEntity<Map<String, String>> getAllAddressBooks() {
         return ResponseEntity.ok(
@@ -21,7 +23,7 @@ public class AddressBookController {
         );
     }
 
-    // Returns an address book record by ID
+    // Returns an address book record by ID.
     @GetMapping("/{id}")
     public ResponseEntity<Map<String, Object>> getAddressBookById(
             @PathVariable int id) {
@@ -34,7 +36,7 @@ public class AddressBookController {
         );
     }
 
-    // Accepts a POST request with JSON data
+    // Accepts a POST request with JSON data.
     @PostMapping
     public ResponseEntity<Map<String, Object>> createAddressBook(
             @RequestBody Map<String, Object> request) {
@@ -47,7 +49,7 @@ public class AddressBookController {
         );
     }
 
-    // Accepts a PUT request to update a record by ID
+    // Accepts a PUT request to update a record by ID.
     @PutMapping("/{id}")
     public ResponseEntity<Map<String, Object>> updateAddressBook(
             @PathVariable int id,
@@ -62,7 +64,7 @@ public class AddressBookController {
         );
     }
 
-    // Accepts a DELETE request by ID
+    // Accepts a DELETE request by ID.
     @DeleteMapping("/{id}")
     public ResponseEntity<Map<String, Object>> deleteAddressBook(
             @PathVariable int id) {

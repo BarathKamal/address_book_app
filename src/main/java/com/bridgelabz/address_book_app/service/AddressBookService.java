@@ -11,7 +11,9 @@ import java.util.Optional;
 
 // sec2 uc3: Ability for the Services Layer to store the AddressBook Data
 /**
- * Stores address book records in memory and provides CRUD operations. */
+ * Stores address book records in memory and provides CRUD operations.
+ * Assigns record IDs and supports lookup, update, and deletion by ID.
+ */
 @Service
 public class AddressBookService {
 

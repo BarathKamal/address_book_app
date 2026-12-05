@@ -6,7 +6,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 // uc1: Create Address Book Spring Project
 
 /**
- * Boots the Address Book Spring Boot application. */
+ * Boots the Address Book Spring Boot application.
+ * Starts component scanning and Spring Boot auto-configuration.
+ */
 @SpringBootApplication
 public class AddressBookAppApplication {
 

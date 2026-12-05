@@ -10,7 +10,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Converts request validation failures into structured HTTP responses. */
+ * Converts request validation failures into structured HTTP responses.
+ * Returns field-level messages with a consistent bad-request payload.
+ */
 @ControllerAdvice
 public class GlobalExceptionHandler {
 

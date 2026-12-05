@@ -13,7 +13,9 @@ import java.util.Optional;
 // sec2 uc3: Ability for the Services Layer to store the AddressBook Data
 // sec3 uc2: Use Lombok for logging
 /**
- * Stores address book records in memory and logs service operations. */
+ * Stores address book records in memory and logs service operations.
+ * Records successful CRUD actions and missing-record outcomes.
+ */
 @Service
 @Slf4j
 public class AddressBookService {

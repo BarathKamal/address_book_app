@@ -2,7 +2,9 @@ package com.bridgelabz.address_book_app.model;
 
 // sec2 - uc1: Introducing DTO and Model to AddressBook App
 /**
- * Represents an address book record with an ID and name. */
+ * Represents an address book record with an ID and name.
+ * Exposes constructors and accessors for both record fields.
+ */
 public class AddressBookModel {
 
     private int id;

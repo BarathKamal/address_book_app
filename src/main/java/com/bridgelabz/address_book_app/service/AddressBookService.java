@@ -15,7 +15,9 @@ import java.util.List;
 // sec3 uc2: Use Lombok for logging
 // sec4 uc4: Use the repository to persist AddressBook records.
 /**
- * Manages persisted address book records and reports missing IDs. */
+ * Manages persisted address book records and reports missing IDs.
+ * Delegates CRUD operations to the address book repository.
+ */
 @Service
 @Slf4j
 public class AddressBookService {

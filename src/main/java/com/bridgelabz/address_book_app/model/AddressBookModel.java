@@ -10,7 +10,9 @@ import jakarta.persistence.Table;
 // sec2 - uc1: Introducing DTO and Model to AddressBook App
 // sec4 uc4: Create a JPA entity for AddressBook records.
 /**
- * Represents an address book record with an ID and name. */
+ * Represents an address book record with an ID and name.
+ * Maps the record fields to the address book database table.
+ */
 @Entity
 @Table(name = "address_book")
 public class AddressBookModel {

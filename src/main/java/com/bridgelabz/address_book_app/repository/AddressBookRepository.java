@@ -6,7 +6,9 @@ import org.springframework.stereotype.Repository;
 
 // sec4 uc4: Create the repository layer for AddressBook records.
 /**
- * Provides database operations for address book records. */
+ * Provides database operations for address book records.
+ * Inherits CRUD methods for the AddressBookModel entity.
+ */
 @Repository
 public interface AddressBookRepository extends JpaRepository<AddressBookModel, Integer> {
 }

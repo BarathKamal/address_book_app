@@ -8,7 +8,9 @@ import lombok.Setter;
 // sec2 - uc1: Introducing DTO and Model to AddressBook App
 // sec3 - uc1: Use Lombok to generate DTO getters and setters
 /**
- * Carries request data and validates address book names. */
+ * Carries request data and validates address book names.
+ * Uses Jakarta constraints to enforce the accepted name format.
+ */
 @Getter
 @Setter
 public class AddressBookDTO {

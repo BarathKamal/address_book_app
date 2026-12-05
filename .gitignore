@@ -38,3 +38,7 @@ mvnw
 mvnw.cmd
 
 .idea/
+
+# Generated application logs
+/logs/
+*.log

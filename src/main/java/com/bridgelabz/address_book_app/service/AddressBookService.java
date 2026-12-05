@@ -9,7 +9,9 @@ import java.util.List;
 
 // sec2 - uc2: Introducing Services Layer in AddressBook App
 /**
- * Provides the address book operations used by the REST controller. */
+ * Provides the address book operations used by the REST controller.
+ * Builds record models for listing, lookup, creation, update, and deletion.
+ */
 @Service
 public class AddressBookService {
 

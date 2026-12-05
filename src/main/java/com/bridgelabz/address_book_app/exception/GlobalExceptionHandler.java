@@ -11,7 +11,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Converts application exceptions into structured HTTP responses. */
+ * Converts application exceptions into structured HTTP responses.
+ * Returns friendly details for missing records and invalid requests.
+ */
 @ControllerAdvice
 public class GlobalExceptionHandler {
 
